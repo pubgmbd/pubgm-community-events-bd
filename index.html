@@ -63,7 +63,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, addDoc, getDocs, query, where, doc, updateDoc, serverTimestamp, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyA4aOSkiNsLBV66p75FIZGj7jw7bGJCo1Q",authDomain:"pubgm-community-events.firebaseapp.com",projectId:"pubgm-community-events",storageBucket:"pubgm-community-events.firebasestorage.app",messagingSenderId:"473872652724",appId:"1:473872652724:web:1676756587a2c674a4bae1",measurementId:"G-1L6VDTTBB1"};
+const firebaseConfig={apiKey:"AIzaSyA4aOSkiNsLBV66i75FIZGj7jw7bGJCo1Q",authDomain:"pubgm-community-events.firebaseapp.com",projectId:"pubgm-community-events",storageBucket:"pubgm-community-events.firebasestorage.app",messagingSenderId:"473872652724",appId:"1:473872652724:web:1676756587a2c674a4bae1",measurementId:"G-1L6VDTTBB1"};
 const ADMIN_UIDS=["YzYzFOUVwUVswGeQXkJDrX41QR02","UX0BjVqfpjbiHGFcYRqy6CK5vXT2","PSpaISuX0HUGffOeoq570xPSuPA2"];
 const isAdmin=u=>!!u&&ADMIN_UIDS.includes(u.uid);const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);const $=id=>document.getElementById(id);let currentUser=null,approvedEvents=[],editingTournamentId=null;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
