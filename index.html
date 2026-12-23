@@ -11,17 +11,20 @@
 @media(max-width:850px){.topbar{padding:0 12px}.brand img{width:48px}.brand strong{font-size:14px}.brand small{font-size:9px}.content{padding-top:20px}}
 @media(max-width:560px){.topbar{height:68px}.app{min-height:calc(100vh - 68px)}.sidebar{top:68px;height:calc(100vh - 68px)}.brand small{letter-spacing:1px}.brand strong{font-size:12px;letter-spacing:1px}.brand img{width:40px;height:42px}.user-btn{padding:7px}.user-btn .user-label{display:none}.content{padding:16px 12px 45px}.stats{gap:7px}.stat{padding:12px}.stat b{font-size:20px}.stat span{font-size:10px}.grid2,.row{grid-template-columns:1fr}.dashboard-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-head{align-items:flex-start;flex-direction:column}.hero{padding:22px}.panel{padding:14px}}
 
-/* 3D member welcome character */
-#pubgm-welcome{position:fixed;right:10px;bottom:12px;width:210px;height:245px;z-index:9999;pointer-events:none;opacity:1;transform:translateY(0);transition:opacity .5s,transform .5s}
-#pubgm-welcome.hide{opacity:0;transform:translateY(25px)}
-#pubgm-welcome canvas{width:100%;height:100%;display:block}
-#welcome3d{width:100%;height:100%}
-#pubgm-welcome .welcome-message{position:absolute;right:5px;top:0;background:#151c26;border:1px solid #d9a441;border-radius:12px;padding:10px 13px;color:#f5ce78;font-weight:800;font-size:14px;box-shadow:0 5px 20px #0009;white-space:nowrap;z-index:2}
-@media(max-width:560px){#pubgm-welcome{width:155px;height:190px;right:3px;bottom:8px}#pubgm-welcome .welcome-message{font-size:12px;padding:8px}}
+/* Animated welcome sticker */
+#pubgm-welcome{position:fixed;right:12px;bottom:12px;width:190px;height:205px;z-index:9999;pointer-events:none;opacity:1;transform:translateY(0) scale(1);transition:opacity .45s,transform .45s;filter:drop-shadow(0 8px 16px #0008)}
+#pubgm-welcome.hide{opacity:0;transform:translateY(22px) scale(.92)}
+#welcome3d{position:absolute;inset:40px 0 0;display:flex;align-items:flex-end;justify-content:center}
+#welcome3d svg{width:100%;height:100%;overflow:visible}
+#pubgm-welcome .welcome-message{position:absolute;right:0;top:0;background:#151c26;border:1.5px solid #d9a441;border-radius:13px;padding:9px 12px;color:#f5ce78;font-weight:850;font-size:13px;box-shadow:0 5px 20px #0009;white-space:nowrap;z-index:2;animation:welcomePop .35s cubic-bezier(.2,1.5,.5,1)}
+#pubgm-welcome .welcome-message:after{content:"";position:absolute;right:24px;bottom:-7px;width:12px;height:12px;background:#151c26;border-right:1.5px solid #d9a441;border-bottom:1.5px solid #d9a441;transform:rotate(45deg)}
+#welcomeSticker{transform-origin:50% 100%;animation:stickerBob 1.8s ease-in-out infinite}
+#welcomeArm{transform-box:fill-box;transform-origin:18% 18%;animation:helloWave .65s ease-in-out infinite alternate}
+@keyframes helloWave{from{transform:rotate(-10deg)}to{transform:rotate(24deg)}}
+@keyframes stickerBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+@keyframes welcomePop{from{opacity:0;transform:scale(.7) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media(max-width:560px){#pubgm-welcome{width:150px;height:165px;right:4px;bottom:7px}#pubgm-welcome .welcome-message{font-size:11px;padding:7px 9px}}
 </style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
 </head>
 <body>
 <div id="pubgm-welcome" class="hidden" aria-live="polite">
@@ -80,11 +83,9 @@
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import * as THREE from "three";
-import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, addDoc, getDocs, query, where, doc, updateDoc, deleteDoc, serverTimestamp, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyA4aOSkiNsLBV66i75FIZGj7jw7bGJCo1Q",authDomain:"pubgm-community-events.firebaseapp.com",projectId:"pubgm-community-events",storageBucket:"pubgm-community-events.firebasestorage.app",messagingSenderId:"473872652724",appId:"1:473872652724:web:1676756587a2c674a4bae1",measurementId:"G-1L6VDTTBB1"};
+const firebaseConfig={apiKey:"AIzaSyA4aOSkiNsLBV66p75FIZGj7jw7bGJCo1Q",authDomain:"pubgm-community-events.firebaseapp.com",projectId:"pubgm-community-events",storageBucket:"pubgm-community-events.firebasestorage.app",messagingSenderId:"473872652724",appId:"1:473872652724:web:1676756587a2c674a4bae1",measurementId:"G-1L6VDTTBB1"};
 const ADMIN_UIDS=["YzYzFOUVwUVswGeQXkJDrX41QR02","UX0BjVqfpjbiHGFcYRqy6CK5vXT2","PSpaISuX0HUGffOeoq570xPSuPA2"];
 const isAdmin=u=>!!u&&ADMIN_UIDS.includes(u.uid);const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);const $=id=>document.getElementById(id);let currentUser=null,approvedEvents=[],editingTournamentId=null,editingOfficialRequestId=null;
 let welcomedUid=null;
@@ -93,26 +94,46 @@ function show3DWelcome(email){
  if(!root||!host||!message)return;
  const username=(email||"Player").split("@")[0].replace(/[._-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
  message.textContent=`Welcome, ${username}! 👋`;
- root.classList.remove("hidden","hide");host.innerHTML="";
- const width=host.clientWidth||210,height=host.clientHeight||245;
- const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(35,width/height,0.1,100);camera.position.set(0,0,4.5);
- const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(width,height);renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xffffff,0x444444,2));
- const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(2,4,5);scene.add(light);
- const group=new THREE.Group();scene.add(group);const clock=new THREE.Clock();let mixer=null,frame=0,alive=true;
- const loader=new GLTFLoader();
- loader.load("https://threejs.org/examples/models/gltf/Soldier.glb",gltf=>{
-  if(!alive)return;
-  const model=gltf.scene;const box=new THREE.Box3().setFromObject(model);const size=box.getSize(new THREE.Vector3());const center=box.getCenter(new THREE.Vector3());const scale=2.1/(size.y||1);
-  model.scale.setScalar(scale);model.position.set(-center.x*scale,-center.y*scale,-center.z*scale);group.add(model);
-  const idle=gltf.animations.find(a=>/idle/i.test(a.name));if(idle){mixer=new THREE.AnimationMixer(model);mixer.clipAction(idle).play();}
- },undefined,error=>console.error("3D welcome character loading failed:",error));
- function animate(){if(!alive)return;frame=requestAnimationFrame(animate);const delta=clock.getDelta(),time=clock.elapsedTime;if(mixer)mixer.update(delta);group.rotation.y=Math.sin(time*.8)*.22;group.position.y=Math.sin(time*2)*.035;renderer.render(scene,camera);}
- animate();
- const resize=()=>{if(!alive)return;const w=host.clientWidth||width,h=host.clientHeight||height;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);};window.addEventListener("resize",resize);
- setTimeout(()=>{root.classList.add("hide");setTimeout(()=>{alive=false;cancelAnimationFrame(frame);window.removeEventListener("resize",resize);renderer.dispose();root.classList.add("hidden");host.innerHTML="";},600);},5000);
+ host.innerHTML=`<svg id="welcomeSticker" viewBox="0 0 190 170" role="img" aria-label="Cartoon soldier waving hello">
+  <defs>
+   <linearGradient id="vest" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#66764a"/><stop offset="1" stop-color="#303d2b"/></linearGradient>
+   <linearGradient id="helmet" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#a5ad72"/><stop offset="1" stop-color="#59633c"/></linearGradient>
+  </defs>
+  <ellipse cx="96" cy="158" rx="42" ry="7" fill="#000" opacity=".28"/>
+  <!-- legs and boots -->
+  <path d="M72 119 L68 148 Q68 154 78 154 L91 154 L96 125Z" fill="#4a5738" stroke="#20291e" stroke-width="3"/>
+  <path d="M99 124 L108 149 Q110 154 120 153 L132 151 L120 117Z" fill="#4a5738" stroke="#20291e" stroke-width="3"/>
+  <path d="M67 148 Q78 145 92 151 L92 159 L62 159 Q59 154 67 148 M108 148 Q119 143 131 148 L139 157 L108 160Z" fill="#252a27" stroke="#111" stroke-width="2"/>
+  <!-- body -->
+  <path d="M68 73 Q94 62 119 75 L130 123 Q100 137 65 123Z" fill="url(#vest)" stroke="#20291e" stroke-width="3"/>
+  <path d="M78 78 L91 88 L84 125 M111 78 L98 88 L108 125" fill="none" stroke="#a0a875" stroke-width="3" opacity=".8"/>
+  <rect x="86" y="96" width="22" height="18" rx="3" fill="#293329" stroke="#a4a978" stroke-width="2"/>
+  <path d="M92 99h10v10H92z" fill="#c1a35d"/>
+  <!-- neck and head -->
+  <path d="M87 65 L87 77 Q96 84 105 77 L105 65Z" fill="#bd8b65" stroke="#3a2921" stroke-width="2"/>
+  <ellipse cx="96" cy="49" rx="23" ry="27" fill="#c99570" stroke="#39291f" stroke-width="2.5"/>
+  <!-- face / visor -->
+  <path d="M75 43 Q96 29 117 43 L114 55 Q96 61 78 55Z" fill="#222c2b" stroke="#111b1a" stroke-width="2"/>
+  <path d="M80 46 Q96 39 112 46" fill="none" stroke="#8fa59a" stroke-width="3"/>
+  <path d="M90 64 Q96 68 103 64" fill="none" stroke="#56372b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M71 43 Q72 15 96 14 Q121 14 122 43 Q111 34 96 35 Q81 34 71 43Z" fill="url(#helmet)" stroke="#303a26" stroke-width="3"/>
+  <path d="M68 42 Q96 34 125 42 L121 48 Q96 43 71 49Z" fill="#424d31" stroke="#20291e" stroke-width="2"/>
+  <path d="M91 19 L101 19" stroke="#d1bd7c" stroke-width="3" stroke-linecap="round"/>
+  <!-- left arm -->
+  <path d="M69 83 Q54 91 53 111 L63 117 Q76 101 83 96" fill="none" stroke="#3d4b30" stroke-width="13" stroke-linecap="round"/>
+  <!-- waving right arm -->
+  <g id="welcomeArm">
+   <path d="M119 82 Q137 69 143 47" fill="none" stroke="#3d4b30" stroke-width="14" stroke-linecap="round"/>
+   <path d="M143 48 Q137 38 140 29 Q144 24 148 32 L151 41 Q151 27 157 27 Q163 28 158 44 Q166 33 170 38 Q173 43 160 56 Q151 64 143 58Z" fill="#c99570" stroke="#39291f" stroke-width="2.5" stroke-linejoin="round"/>
+   <path d="M139 51 L150 58" stroke="#20291e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- shoulder badges -->
+  <path d="M69 79 L80 75 L84 84 L73 89Z" fill="#d0b66d" stroke="#283020" stroke-width="1.5"/>
+  <circle cx="117" cy="85" r="4" fill="#d6b65f"/>
+ </svg>`;
+ root.classList.remove("hidden","hide");
+ const old=root._welcomeTimer;if(old)clearTimeout(old);
+ root._welcomeTimer=setTimeout(()=>{root.classList.add("hide");setTimeout(()=>root.classList.add("hidden"),500);},5000);
 }
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=v=>{try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}};
